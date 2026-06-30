@@ -101,6 +101,7 @@ func EndpointRegistry() *endpoint.Registry {
 	registry := endpoint.NewRegistry()
 
 	registerWireGuardEndpoint(registry)
+	registerAmneziaWGEndpoint(registry)
 	registerTailscaleEndpoint(registry)
 
 	return registry

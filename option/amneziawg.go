@@ -1,0 +1,53 @@
+package option
+
+import (
+	"net/netip"
+
+	"github.com/sagernet/sing/common/json/badoption"
+)
+
+// AmneziaWGAdvancedOptions provides AmneziaWG obfuscation parameters on top of
+// standard WireGuard, as accepted by amnezia-vpn/amneziawg-go v0.2.19
+// (AmneziaWG 2.0). Field-to-UAPI mapping is noted per line.
+//
+// The magic-header fields (h1-h4) are sent as plain integers, which the library
+// accepts as single values; AmneziaWG 2.0 range headers ("min-max") and CPS
+// signature packets (i1-i5) are opt-in and wired only once the server side
+// (worker ObfuscationConfig + core) emits them.
+type AmneziaWGAdvancedOptions struct {
+	JunkPacketCount            int    `json:"junk_packet_count,omitempty"`             // jc
+	JunkPacketMinSize          int    `json:"junk_packet_min_size,omitempty"`          // jmin
+	JunkPacketMaxSize          int    `json:"junk_packet_max_size,omitempty"`          // jmax
+	InitPacketJunkSize         int    `json:"init_packet_junk_size,omitempty"`         // s1
+	ResponsePacketJunkSize     int    `json:"response_packet_junk_size,omitempty"`     // s2
+	CookiePacketJunkSize       int    `json:"cookie_packet_junk_size,omitempty"`       // s3
+	TransportPacketJunkSize    int    `json:"transport_packet_junk_size,omitempty"`    // s4
+	InitPacketMagicHeader      uint32 `json:"init_packet_magic_header,omitempty"`      // h1
+	ResponsePacketMagicHeader  uint32 `json:"response_packet_magic_header,omitempty"`  // h2
+	UnderloadPacketMagicHeader uint32 `json:"underload_packet_magic_header,omitempty"` // h3
+	TransportPacketMagicHeader uint32 `json:"transport_packet_magic_header,omitempty"` // h4
+}
+
+type AmneziaWGEndpointOptions struct {
+	System     bool                             `json:"system,omitempty"`
+	Name       string                           `json:"name,omitempty"`
+	MTU        uint32                           `json:"mtu,omitempty"`
+	Address    badoption.Listable[netip.Prefix] `json:"address"`
+	PrivateKey string                           `json:"private_key"`
+	ListenPort uint16                           `json:"listen_port,omitempty"`
+	Peers      []AmneziaWGPeer                  `json:"peers,omitempty"`
+	UDPTimeout badoption.Duration               `json:"udp_timeout,omitempty"`
+	Workers    int                              `json:"workers,omitempty"`
+	AmneziaWGAdvancedOptions
+	DialerOptions
+}
+
+type AmneziaWGPeer struct {
+	Address                     string                           `json:"address,omitempty"`
+	Port                        uint16                           `json:"port,omitempty"`
+	PublicKey                   string                           `json:"public_key,omitempty"`
+	PreSharedKey                string                           `json:"pre_shared_key,omitempty"`
+	AllowedIPs                  badoption.Listable[netip.Prefix] `json:"allowed_ips,omitempty"`
+	PersistentKeepaliveInterval uint16                           `json:"persistent_keepalive_interval,omitempty"`
+	Reserved                    []uint8                          `json:"reserved,omitempty"`
+}
