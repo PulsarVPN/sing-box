@@ -168,10 +168,11 @@ func (ep *deviceEndpoint) ParseHeader(ptr *stack.PacketBuffer) bool {
 }
 
 func (ep *deviceEndpoint) WritePackets(list stack.PacketBufferList) (int, tcpip.Error) {
-	for _, packetBuffer := range list.AsSlice() {
-		destination := packetBuffer.Network().DestinationAddress()
-		ep.device.InputPacket(destination.AsSlice(), packetBuffer.AsSlices())
-	}
+	// NOTE: sagernet/wireguard-go exposed device.InputPacket to inject packets
+	// into the gVisor stack; amnezia-vpn/amneziawg-go v0.2.19 (upstream-based)
+	// has no such API, so the system+gVisor hybrid mode (system=true) cannot
+	// forward here. The android client uses system=false (newStackDevice), which
+	// is unaffected. Drop to satisfy the LinkEndpoint contract.
 	return list.Len(), nil
 }
 
@@ -180,4 +181,3 @@ func (ep *deviceEndpoint) Close() {
 
 func (ep *deviceEndpoint) SetOnCloseAction(f func()) {
 }
-

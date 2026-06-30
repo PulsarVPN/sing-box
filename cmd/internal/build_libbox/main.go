@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	_ "github.com/sagernet/gomobile"
 	"github.com/pulsarvpn/sing-box/cmd/internal/build_shared"
 	"github.com/pulsarvpn/sing-box/log"
+	_ "github.com/sagernet/gomobile"
 	E "github.com/sagernet/sing/common/exceptions"
 	"github.com/sagernet/sing/common/rw"
 	"github.com/sagernet/sing/common/shell"
@@ -60,10 +60,12 @@ func init() {
 	if err != nil {
 		currentTag = "unknown"
 	}
-	sharedFlags = append(sharedFlags, "-ldflags", "-X github.com/pulsarvpn/sing-box/constant.Version="+currentTag+" -X internal/godebug.defaultGODEBUG=multipathtcp=0 -s -w -buildid=  -checklinkname=0")
+	// -extldflags max-page-size=16384 aligns the shared library to 16 KB pages,
+	// required for Android 15+ / Google Play (mandatory Nov 2025).
+	sharedFlags = append(sharedFlags, "-ldflags", "-X github.com/pulsarvpn/sing-box/constant.Version="+currentTag+" -X internal/godebug.defaultGODEBUG=multipathtcp=0 -s -w -buildid=  -checklinkname=0 -extldflags=-Wl,-z,max-page-size=16384")
 	debugFlags = append(debugFlags, "-ldflags", "-X github.com/pulsarvpn/sing-box/constant.Version="+currentTag+" -X internal/godebug.defaultGODEBUG=multipathtcp=0 -checklinkname=0")
 
-	sharedTags = append(sharedTags, "with_gvisor", "with_quic", "with_wireguard", "with_utls", "with_naive_outbound", "with_clash_api", "badlinkname", "tfogo_checklinkname0")
+	sharedTags = append(sharedTags, "with_gvisor", "with_quic", "with_wireguard", "with_amneziawg", "with_utls", "with_naive_outbound", "with_clash_api", "badlinkname", "tfogo_checklinkname0")
 	darwinTags = append(darwinTags, "with_dhcp", "grpcnotrace")
 	// memcTags = append(memcTags, "with_tailscale")
 	sharedTags = append(sharedTags, "with_tailscale", "ts_omit_logtail", "ts_omit_ssh", "ts_omit_drive", "ts_omit_taildrop", "ts_omit_webclient", "ts_omit_doctor", "ts_omit_capture", "ts_omit_kube", "ts_omit_aws", "ts_omit_synology", "ts_omit_bird")
