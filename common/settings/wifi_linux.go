@@ -1,7 +1,7 @@
 package settings
 
 import (
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/pulsarvpn/sing-box/adapter"
 	E "github.com/sagernet/sing/common/exceptions"
 )
 

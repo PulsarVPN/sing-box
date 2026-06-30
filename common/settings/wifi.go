@@ -1,6 +1,6 @@
 package settings
 
-import "github.com/sagernet/sing-box/adapter"
+import "github.com/pulsarvpn/sing-box/adapter"
 
 type WIFIMonitor interface {
 	ReadWIFIState() adapter.WIFIState

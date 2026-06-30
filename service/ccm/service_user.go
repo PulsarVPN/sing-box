@@ -3,7 +3,7 @@ package ccm
 import (
 	"sync"
 
-	"github.com/sagernet/sing-box/option"
+	"github.com/pulsarvpn/sing-box/option"
 )
 
 type UserManager struct {

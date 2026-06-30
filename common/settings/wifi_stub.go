@@ -6,7 +6,7 @@ package settings
 import (
 	"os"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/pulsarvpn/sing-box/adapter"
 )
 
 type stubWIFIMonitor struct{}

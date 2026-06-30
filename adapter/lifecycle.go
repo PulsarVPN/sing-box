@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sagernet/sing-box/log"
+	"github.com/pulsarvpn/sing-box/log"
 	E "github.com/sagernet/sing/common/exceptions"
 	F "github.com/sagernet/sing/common/format"
 )

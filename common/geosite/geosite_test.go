@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/sagernet/sing-box/common/geosite"
+	"github.com/pulsarvpn/sing-box/common/geosite"
 
 	"github.com/stretchr/testify/require"
 )

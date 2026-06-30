@@ -3,8 +3,8 @@
 package include
 
 import (
-	"github.com/sagernet/sing-box/adapter/service"
-	"github.com/sagernet/sing-box/service/ccm"
+	"github.com/pulsarvpn/sing-box/adapter/service"
+	"github.com/pulsarvpn/sing-box/service/ccm"
 )
 
 func registerCCMService(registry *service.Registry) {

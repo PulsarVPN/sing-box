@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/sagernet/sing-box/experimental/deprecated"
-	"github.com/sagernet/sing-box/include"
-	"github.com/sagernet/sing-box/log"
+	"github.com/pulsarvpn/sing-box/experimental/deprecated"
+	"github.com/pulsarvpn/sing-box/include"
+	"github.com/pulsarvpn/sing-box/log"
 	"github.com/sagernet/sing/service"
 	"github.com/sagernet/sing/service/filemanager"
 

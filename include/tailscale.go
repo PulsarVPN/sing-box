@@ -3,11 +3,11 @@
 package include
 
 import (
-	"github.com/sagernet/sing-box/adapter/endpoint"
-	"github.com/sagernet/sing-box/adapter/service"
-	"github.com/sagernet/sing-box/dns"
-	"github.com/sagernet/sing-box/protocol/tailscale"
-	"github.com/sagernet/sing-box/service/derp"
+	"github.com/pulsarvpn/sing-box/adapter/endpoint"
+	"github.com/pulsarvpn/sing-box/adapter/service"
+	"github.com/pulsarvpn/sing-box/dns"
+	"github.com/pulsarvpn/sing-box/protocol/tailscale"
+	"github.com/pulsarvpn/sing-box/service/derp"
 )
 
 func registerTailscaleEndpoint(registry *endpoint.Registry) {

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/pulsarvpn/sing-box/adapter"
 	E "github.com/sagernet/sing/common/exceptions"
 
 	"go4.org/netipx"

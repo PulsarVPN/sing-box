@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/pulsarvpn/sing-box/adapter"
 
 	"github.com/godbus/dbus/v5"
 )

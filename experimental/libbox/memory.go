@@ -4,7 +4,7 @@ import (
 	"math"
 	runtimeDebug "runtime/debug"
 
-	C "github.com/sagernet/sing-box/constant"
+	C "github.com/pulsarvpn/sing-box/constant"
 )
 
 var memoryLimitEnabled bool

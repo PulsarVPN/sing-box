@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sagernet/sing-box/log"
+	"github.com/pulsarvpn/sing-box/log"
 
 	"golang.org/x/exp/slices"
 )
