@@ -10,22 +10,23 @@ import (
 // standard WireGuard, as accepted by amnezia-vpn/amneziawg-go v0.2.19
 // (AmneziaWG 2.0). Field-to-UAPI mapping is noted per line.
 //
-// The magic-header fields (h1-h4) are sent as plain integers, which the library
-// accepts as single values; AmneziaWG 2.0 range headers ("min-max") and CPS
-// signature packets (i1-i5) are opt-in and wired only once the server side
-// (worker ObfuscationConfig + core) emits them.
+// AmneziaWG 2.0 adds: s3/s4 padding, range-capable string magic headers
+// (h1-h4, "N" or "min-max"), and CPS signature packets (i1-i5). The server
+// (worker ObfuscationConfig → core → ConnectResponse) emits these by default.
 type AmneziaWGAdvancedOptions struct {
-	JunkPacketCount            int    `json:"junk_packet_count,omitempty"`             // jc
-	JunkPacketMinSize          int    `json:"junk_packet_min_size,omitempty"`          // jmin
-	JunkPacketMaxSize          int    `json:"junk_packet_max_size,omitempty"`          // jmax
-	InitPacketJunkSize         int    `json:"init_packet_junk_size,omitempty"`         // s1
-	ResponsePacketJunkSize     int    `json:"response_packet_junk_size,omitempty"`     // s2
-	CookiePacketJunkSize       int    `json:"cookie_packet_junk_size,omitempty"`       // s3
-	TransportPacketJunkSize    int    `json:"transport_packet_junk_size,omitempty"`    // s4
-	InitPacketMagicHeader      uint32 `json:"init_packet_magic_header,omitempty"`      // h1
-	ResponsePacketMagicHeader  uint32 `json:"response_packet_magic_header,omitempty"`  // h2
-	UnderloadPacketMagicHeader uint32 `json:"underload_packet_magic_header,omitempty"` // h3
-	TransportPacketMagicHeader uint32 `json:"transport_packet_magic_header,omitempty"` // h4
+	JunkPacketCount         int `json:"junk_packet_count,omitempty"`          // jc
+	JunkPacketMinSize       int `json:"junk_packet_min_size,omitempty"`       // jmin
+	JunkPacketMaxSize       int `json:"junk_packet_max_size,omitempty"`       // jmax
+	InitPacketJunkSize      int `json:"init_packet_junk_size,omitempty"`      // s1
+	ResponsePacketJunkSize  int `json:"response_packet_junk_size,omitempty"`  // s2
+	CookiePacketJunkSize    int `json:"cookie_packet_junk_size,omitempty"`    // s3
+	TransportPacketJunkSize int `json:"transport_packet_junk_size,omitempty"` // s4
+	// AmneziaWG 2.0 magic headers are range-capable strings ("N" or "min-max"),
+	// parsed by amneziawg-go's newMagicHeader. Sent as JSON strings.
+	InitPacketMagicHeader      string `json:"init_packet_magic_header,omitempty"`      // h1
+	ResponsePacketMagicHeader  string `json:"response_packet_magic_header,omitempty"`  // h2
+	UnderloadPacketMagicHeader string `json:"underload_packet_magic_header,omitempty"` // h3
+	TransportPacketMagicHeader string `json:"transport_packet_magic_header,omitempty"` // h4
 	// AmneziaWG 2.0 CPS signature / special packets (i1-i5). Each is an
 	// obfuscation-chain template string parsed by amneziawg-go's newObfChain;
 	// passed through to UAPI verbatim. Empty = unset.
