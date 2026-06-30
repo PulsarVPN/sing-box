@@ -26,6 +26,14 @@ type AmneziaWGAdvancedOptions struct {
 	ResponsePacketMagicHeader  uint32 `json:"response_packet_magic_header,omitempty"`  // h2
 	UnderloadPacketMagicHeader uint32 `json:"underload_packet_magic_header,omitempty"` // h3
 	TransportPacketMagicHeader uint32 `json:"transport_packet_magic_header,omitempty"` // h4
+	// AmneziaWG 2.0 CPS signature / special packets (i1-i5). Each is an
+	// obfuscation-chain template string parsed by amneziawg-go's newObfChain;
+	// passed through to UAPI verbatim. Empty = unset.
+	SpecialPacket1 string `json:"i1,omitempty"` // i1
+	SpecialPacket2 string `json:"i2,omitempty"` // i2
+	SpecialPacket3 string `json:"i3,omitempty"` // i3
+	SpecialPacket4 string `json:"i4,omitempty"` // i4
+	SpecialPacket5 string `json:"i5,omitempty"` // i5
 }
 
 type AmneziaWGEndpointOptions struct {

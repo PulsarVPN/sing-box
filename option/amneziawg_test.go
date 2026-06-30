@@ -27,6 +27,8 @@ func TestAmneziaWGEndpointOptionsSchema(t *testing.T) {
 		"response_packet_magic_header": 2461387051,
 		"underload_packet_magic_header": 3623208306,
 		"transport_packet_magic_header": 4179655550,
+		"i1": "<b 0xf1 0xff><c><t 0x1a2b>",
+		"i5": "<r 64>",
 		"peers": [
 			{
 				"address": "192.0.2.1",
@@ -46,6 +48,9 @@ func TestAmneziaWGEndpointOptionsSchema(t *testing.T) {
 	}
 	if opts.InitPacketMagicHeader != 1020325451 || opts.TransportPacketMagicHeader != 4179655550 {
 		t.Fatalf("magic headers mismatch: %+v", opts.AmneziaWGAdvancedOptions)
+	}
+	if opts.SpecialPacket1 != "<b 0xf1 0xff><c><t 0x1a2b>" || opts.SpecialPacket5 != "<r 64>" {
+		t.Fatalf("AWG 2.0 i1/i5 mismatch: i1=%q i5=%q", opts.SpecialPacket1, opts.SpecialPacket5)
 	}
 	if len(opts.Peers) != 1 {
 		t.Fatalf("expected 1 peer, got %d", len(opts.Peers))

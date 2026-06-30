@@ -81,6 +81,22 @@ func NewEndpoint(options EndpointOptions) (*Endpoint, error) {
 	if options.TransportPacketMagicHeader > 0 {
 		ipcConf += "\nh4=" + F.ToString(options.TransportPacketMagicHeader)
 	}
+	// AmneziaWG 2.0 CPS signature packets (i1-i5) — obfuscation-chain strings.
+	if options.SpecialPacket1 != "" {
+		ipcConf += "\ni1=" + options.SpecialPacket1
+	}
+	if options.SpecialPacket2 != "" {
+		ipcConf += "\ni2=" + options.SpecialPacket2
+	}
+	if options.SpecialPacket3 != "" {
+		ipcConf += "\ni3=" + options.SpecialPacket3
+	}
+	if options.SpecialPacket4 != "" {
+		ipcConf += "\ni4=" + options.SpecialPacket4
+	}
+	if options.SpecialPacket5 != "" {
+		ipcConf += "\ni5=" + options.SpecialPacket5
+	}
 	var peers []peerConfig
 	for peerIndex, rawPeer := range options.Peers {
 		peer := peerConfig{
