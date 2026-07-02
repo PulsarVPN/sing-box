@@ -170,11 +170,15 @@ type OverrideOptions struct {
 }
 
 func (s *CommandServer) StartOrReloadService(configContent string, options *OverrideOptions) error {
-	return s.StartedService.StartOrReloadService(configContent, &daemon.OverrideOptions{
-		AutoRedirect:   options.AutoRedirect,
-		IncludePackage: iteratorToArray(options.IncludePackage),
-		ExcludePackage: iteratorToArray(options.ExcludePackage),
-	})
+	var overrideOptions *daemon.OverrideOptions
+	if options != nil {
+		overrideOptions = &daemon.OverrideOptions{
+			AutoRedirect:   options.AutoRedirect,
+			IncludePackage: iteratorToArray(options.IncludePackage),
+			ExcludePackage: iteratorToArray(options.ExcludePackage),
+		}
+	}
+	return s.StartedService.StartOrReloadService(configContent, overrideOptions)
 }
 
 func (s *CommandServer) CloseService() error {
