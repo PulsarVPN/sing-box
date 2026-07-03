@@ -134,7 +134,10 @@ func (c *ClientBind) receive(packets [][]byte, sizes []int, eps []conn.Endpoint)
 		return
 	}
 	sizes[0] = n
-	if n > 3 {
+	// Mirror of the send-side rule: clearing packet[1:4] (WARP reserved bytes)
+	// destroys inbound AmneziaWG magic headers on transport packets (s4=0), so
+	// only strip them when reserved bytes are actually in use.
+	if n > 3 && c.reserved != [3]uint8{} {
 		b := packets[0]
 		common.ClearArray(b[1:4])
 	}
@@ -171,12 +174,19 @@ func (c *ClientBind) Send(bufs [][]byte, ep conn.Endpoint) error {
 	}
 	destination := netip.AddrPort(ep.(remoteEndpoint))
 	for _, b := range bufs {
+		// WARP-style reserved bytes overwrite packet[1:4]. In vanilla WireGuard
+		// those bytes are reserved zeros, but AmneziaWG magic headers (h1-h4)
+		// occupy the full first 4 bytes — unconditional writes corrupt every
+		// packet whose junk prefix is shorter than 4 bytes (transport packets
+		// with s4=0 in particular, killing all data flow while the junk-padded
+		// handshake still succeeds). Only apply when reserved is explicitly set.
 		if len(b) > 3 {
 			reserved, loaded := c.reservedForEndpoint[destination]
-			if !loaded {
-				reserved = c.reserved
+			if loaded {
+				copy(b[1:4], reserved[:])
+			} else if c.reserved != [3]uint8{} {
+				copy(b[1:4], c.reserved[:])
 			}
-			copy(b[1:4], reserved[:])
 		}
 		_, err = udpConn.WriteToUDPAddrPort(b, destination)
 		if err != nil {
